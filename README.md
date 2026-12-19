@@ -9,6 +9,8 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 |---|---|---|
 | Youssef ADNANE | https://github.com/Youssef20065 | pilote |
 
+Projet réalisé seul : les rôles de pilote et de copilote sont tenus par la même personne.
+
 
 ## Installer le projet
 
