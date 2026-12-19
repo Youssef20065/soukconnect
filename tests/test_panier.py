@@ -88,4 +88,3 @@ def test_sous_total_de_plusieurs_lignes():
     panier.ajouter(huile(), 2)  # 299,80
     panier.ajouter(tajine(), 1)  # 220,00
     assert panier.sous_total() == Decimal("519.80")
-    

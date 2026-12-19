@@ -82,4 +82,3 @@ class Panier:
 
     def vider(self) -> None:
         self._lignes.clear()
-        
