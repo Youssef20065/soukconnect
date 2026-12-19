@@ -167,3 +167,42 @@ class ProduitEnStock(Produit):
             f"ProduitEnStock(sku={self.sku!r}, nom={self.nom!r}, "
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
+
+
+class ProduitSurMesure(Produit):
+    """Produit fabriqué à la commande (tapis sur mesure) : pas de stock, toujours disponible."""
+
+    def __init__(
+        self,
+        sku: str,
+        nom: str,
+        prix: Decimal,
+        delai_fabrication_jours: int,
+        poids_kg: Decimal,
+        cooperative: Cooperative | None = None,
+    ):
+        super().__init__(sku, nom, prix, cooperative)
+        if delai_fabrication_jours < 1:
+            raise ValueError("Le délai de fabrication est d'au moins un jour")
+        if poids_kg <= 0:
+            raise ValueError("Un produit physique a un poids strictement positif")
+        self._delai_fabrication_jours = delai_fabrication_jours
+        self._poids_kg = poids_kg
+
+    @property
+    def poids_kg(self) -> Decimal:
+        return self._poids_kg
+
+    def delai_livraison_jours(self) -> int:
+        return self._delai_fabrication_jours + DELAI_EXPEDITION_JOURS
+
+
+class ProduitNumerique(Produit):
+    """Produit immatériel (atelier en ligne) : rien à expédier, livré immédiatement."""
+
+    @property
+    def poids_kg(self) -> Decimal:
+        return Decimal("0")
+
+    def delai_livraison_jours(self) -> int:
+        return 0
