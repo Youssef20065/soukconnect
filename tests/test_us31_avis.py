@@ -1,4 +1,3 @@
-
 """US-31 · Avis clients. Tests des scénarios d'acceptation."""
 
 from decimal import Decimal
@@ -27,7 +26,9 @@ def test_scenario_un_client_livre_note_le_produit(youssef, huile):
     commandes = [commande_livree(youssef, huile)]
 
     service.publier(
-        youssef, huile, 5,
+        youssef,
+        huile,
+        5,
         "Huile parfumée, livraison rapide",
         commandes,
     )
@@ -37,9 +38,7 @@ def test_scenario_un_client_livre_note_le_produit(youssef, huile):
 
 def test_scenario_un_client_non_livre_ne_peut_pas_noter(youssef, huile):
     with pytest.raises(AvisRefuseError, match="reçu"):
-        ServiceAvis().publier(
-            youssef, huile, 4, "Pas encore reçu", commandes=[]
-        )
+        ServiceAvis().publier(youssef, huile, 4, "Pas encore reçu", commandes=[])
 
 
 @pytest.mark.parametrize("note", [0, 6])
@@ -57,18 +56,14 @@ def test_scenario_un_seul_avis_par_client_et_par_produit(youssef, huile):
     service.publier(youssef, huile, 5, "Très bien", commandes)
 
     with pytest.raises(AvisRefuseError, match="seul avis"):
-        service.publier(
-            youssef, huile, 1, "Je change d'avis", commandes
-        )
+        service.publier(youssef, huile, 1, "Je change d'avis", commandes)
 
 
 def test_scenario_un_avis_signale_trois_fois_est_masque(youssef, huile):
     service = ServiceAvis()
     commandes = [commande_livree(youssef, huile)]
 
-    avis = service.publier(
-        youssef, huile, 1, "Arnaque !", commandes
-    )
+    avis = service.publier(youssef, huile, 1, "Arnaque !", commandes)
 
     for i in range(3):
         client = Client(f"Client {i}", f"c{i}@example.ma", "Fès")
@@ -94,6 +89,7 @@ def test_la_moyenne_est_arrondie_au_dixieme(youssef, huile):
 
     assert service.note_moyenne(huile) == Decimal("4.3")
 
+
 def test_un_client_ne_peut_pas_signaler_deux_fois(youssef, huile):
     service = ServiceAvis()
     commandes = [commande_livree(youssef, huile)]
@@ -107,21 +103,15 @@ def test_un_client_ne_peut_pas_signaler_deux_fois(youssef, huile):
     assert avis.est_visible
 
 
-def test_un_commentaire_de_plus_de_500_caracteres_est_refuse(
-    youssef, huile
-):
+def test_un_commentaire_de_plus_de_500_caracteres_est_refuse(youssef, huile):
     commandes = [commande_livree(youssef, huile)]
 
     with pytest.raises(AvisRefuseError):
-        ServiceAvis().publier(
-            youssef, huile, 5, "A" * 501, commandes
-        )
+        ServiceAvis().publier(youssef, huile, 5, "A" * 501, commandes)
 
 
 def test_une_note_booleenne_est_refusee(youssef, huile):
     commandes = [commande_livree(youssef, huile)]
 
     with pytest.raises(AvisRefuseError):
-        ServiceAvis().publier(
-            youssef, huile, True, "Avis", commandes
-        )
+        ServiceAvis().publier(youssef, huile, True, "Avis", commandes)

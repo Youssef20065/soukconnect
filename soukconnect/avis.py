@@ -1,4 +1,3 @@
-
 """Gestion des avis clients de SoukConnect."""
 
 from dataclasses import dataclass, field
@@ -55,14 +54,9 @@ class ServiceAvis:
         )
 
         if not deja_achete:
-            raise AvisRefuseError(
-                "Seul un client qui a reçu ce produit peut le noter"
-            )
+            raise AvisRefuseError("Seul un client qui a reçu ce produit peut le noter")
 
-        deja_note = any(
-            avis.client == client and avis.produit == produit
-            for avis in self._avis
-        )
+        deja_note = any(avis.client == client and avis.produit == produit for avis in self._avis)
 
         if deja_note:
             raise AvisRefuseError("Un seul avis par client et par produit")
@@ -81,11 +75,7 @@ class ServiceAvis:
         avis.signalements.add(client.email)
 
     def avis_visibles(self, produit: Produit) -> list[Avis]:
-        return [
-            avis
-            for avis in self._avis
-            if avis.produit == produit and avis.est_visible
-        ]
+        return [avis for avis in self._avis if avis.produit == produit and avis.est_visible]
 
     def note_moyenne(self, produit: Produit) -> Decimal | None:
         avis = self.avis_visibles(produit)
