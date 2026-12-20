@@ -1,4 +1,3 @@
-
 """Arbre binaire de recherche (ABR) des produits, ordonné par prix."""
 
 from __future__ import annotations
@@ -52,9 +51,7 @@ class ArbrePrix:
                     return
                 noeud = noeud.droite
 
-    def rechercher_intervalle(
-        self, prix_min: Decimal, prix_max: Decimal
-    ) -> list[Produit]:
+    def rechercher_intervalle(self, prix_min: Decimal, prix_max: Decimal) -> list[Produit]:
         """Retourne les produits dans l'intervalle, triés par prix."""
         resultat: list[Produit] = []
         pile: list[_Noeud] = []
@@ -133,8 +130,5 @@ def filtrer_lineaire(
     produits: list[Produit], prix_min: Decimal, prix_max: Decimal
 ) -> list[Produit]:
     """Filtre les produits par prix puis les trie."""
-    trouves = [
-        p for p in produits
-        if prix_min <= p.prix <= prix_max
-    ]
+    trouves = [p for p in produits if prix_min <= p.prix <= prix_max]
     return sorted(trouves, key=lambda p: p.prix)

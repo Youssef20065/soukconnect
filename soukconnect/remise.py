@@ -29,6 +29,8 @@ class RemisePro:
 
     def appliquer(self, montant: Decimal) -> Decimal:
         return arrondir(montant * (1 - self.TAUX))
+
+
 from datetime import date  # noqa: E402
 
 from soukconnect.code_promo import CodePromo  # noqa: E402

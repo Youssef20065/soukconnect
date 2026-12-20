@@ -1,4 +1,3 @@
-
 from decimal import Decimal
 
 import pytest
@@ -36,6 +35,7 @@ def tajine() -> ProduitEnStock:
 @pytest.fixture
 def nouveau_panier(youssef) -> Panier:
     return Panier(youssef)
+
 
 @pytest.fixture
 def panier_rempli(nouveau_panier, huile, tajine):

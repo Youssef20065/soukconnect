@@ -1,4 +1,3 @@
-
 """L'arbre des catégories du catalogue (pattern Composite)."""
 
 from __future__ import annotations
@@ -53,16 +52,11 @@ class Categorie:
 
     def nombre_produits(self) -> int:
         """Produits de la catégorie ET de toutes ses sous-catégories."""
-        return len(self._produits) + sum(
-            enfant.nombre_produits() for enfant in self._enfants
-        )
+        return len(self._produits) + sum(enfant.nombre_produits() for enfant in self._enfants)
 
     def valeur_stock(self) -> Decimal:
         """Valeur du stock de cette catégorie et de ses descendants."""
-        total = sum(
-            (produit.valeur_stock() for produit in self._produits),
-            Decimal("0")
-        )
+        total = sum((produit.valeur_stock() for produit in self._produits), Decimal("0"))
 
         for enfant in self._enfants:
             total += enfant.valeur_stock()
@@ -96,9 +90,7 @@ class Categorie:
         if not self._enfants:
             return 0
 
-        return 1 + max(
-            enfant.hauteur() for enfant in self._enfants
-        )
+        return 1 + max(enfant.hauteur() for enfant in self._enfants)
 
     def chemin(self) -> str:
         """Retourne le chemin complet de la catégorie."""
@@ -127,9 +119,7 @@ class Categorie:
 
     def afficher(self, niveau: int = 0) -> str:
         """Affiche l'arbre avec deux espaces par niveau."""
-        lignes = [
-            "  " * niveau + f"{self.nom} ({self.nombre_produits()})"
-        ]
+        lignes = ["  " * niveau + f"{self.nom} ({self.nombre_produits()})"]
 
         for enfant in self._enfants:
             lignes.append(enfant.afficher(niveau + 1))
