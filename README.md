@@ -47,7 +47,7 @@ IA.md          journal d'utilisation de l'IA
 - [X] TP3 · Héritage et interfaces
 - [X] TP4 · Structures linéaires
 - [X] TP5 · Arbres et complexité
-- [ ] TP6 · Tests et qualité
+- [X] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
 
