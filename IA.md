@@ -52,3 +52,5 @@ réutilisé dans mon projet : il sert uniquement à l'audit.
 Le code généré « fonctionne » à première vue, mais il ne protège aucune règle métier. Un code
 qui s'exécute n'est pas un code bien conçu : il faut le relire avec les critères du cours
 (encapsulation, SOLID, types adaptés à l'argent).
+## TP6
+Required test coverage of 80.0% reached. Total coverage: 92.70%
