@@ -53,4 +53,4 @@ IA.md          journal d'utilisation de l'IA
 
 ## SonarQube Cloud – Quality Dashboard
 
-![SonarQube Dashboard](dScreenshot_20-12-2026_173852_sonarcloud.io.jpeg)
+![SonarQube Dashboard](docs/Screenshot_20-12-2026_173852_sonarcloud.io.jpeg)
