@@ -3,10 +3,10 @@
 
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
-from soukconnect.exceptions import ErreurSoukConnect
 
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
+from soukconnect.exceptions import ErreurSoukConnect
 from soukconnect.produit import Produit
 
 
