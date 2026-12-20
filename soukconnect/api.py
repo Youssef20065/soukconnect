@@ -166,6 +166,8 @@ def expedier_commande(numero: str, etat: EtatInjecte):
 def annuler_commande(numero: str, etat: EtatInjecte):
     etat.service_commande.annuler(numero)
     return Response(status_code=204)
+
+
 # Elles délèguent à etat.service_commande (expedier, annuler) : aucune règle métier ici.
 
 

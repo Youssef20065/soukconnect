@@ -52,19 +52,71 @@ def creer_catalogue() -> tuple[Catalogue, Categorie]:
 
     kg = Decimal
     produits: list[tuple[Categorie, Produit]] = [
-        (huiles, ProduitEnStock("ARG-250", "Huile d'argan cosmétique 250 ml", kg("149.90"), 40, mogador, kg("0.4"))),
-        (huiles, ProduitEnStock("ARG-260", "Huile d'argan alimentaire 250 ml", kg("139.00"), 25, mogador, kg("0.4"))),
-        (huiles, ProduitEnStock("ARG-500", "Huile d'argan cosmétique 500 ml", kg("269.00"), 6, mogador, kg("0.7"))),
-        (amlou, ProduitEnStock("ARG-310", "Amlou aux amandes 300 g", kg("89.00"), 30, mogador, kg("0.4"))),
-        (poterie, ProduitEnStock("POT-12", "Tajine de Safi émaillé", kg("220.00"), 8, fakhar, kg("2.5"))),
-        (poterie, ProduitEnStock("POT-20", "Service à thé en céramique", kg("340.00"), 4, fakhar, kg("1.8"))),
-        (tapis, ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", kg("1200.00"), 3, zarbia, kg("5"))),
-        (tapis, ProduitSurMesure("TAP-90", "Tapis Azilal sur mesure", kg("2400.00"), 21, kg("6"), zarbia)),
-        (maroquinerie, ProduitEnStock("CUI-07", "Babouches en cuir de Fès", kg("180.00"), 15, jeld, kg("0.6"))),
-        (maroquinerie, ProduitEnStock("CUI-15", "Sac en cuir tanné à la main", kg("650.00"), 5, jeld, kg("0.9"))),
-        (ateliers, ProduitNumerique("ATL-01", "Atelier en ligne : initiation au tissage", kg("150.00"), zarbia)),
-        (ateliers, ProduitNumerique("ATL-02", "Guide des recettes à l'argan", kg("49.00"), mogador)),
-    ]  # fmt: skip
+        (
+            huiles,
+            ProduitEnStock(
+                "ARG-250", "Huile d'argan cosmétique 250 ml", kg("149.90"), 40, mogador, kg("0.4")
+            ),
+        ),
+        (
+            huiles,
+            ProduitEnStock(
+                "ARG-260", "Huile d'argan alimentaire 250 ml", kg("139.00"), 25, mogador, kg("0.4")
+            ),
+        ),
+        (
+            huiles,
+            ProduitEnStock(
+                "ARG-500", "Huile d'argan cosmétique 500 ml", kg("269.00"), 6, mogador, kg("0.7")
+            ),
+        ),
+        (
+            amlou,
+            ProduitEnStock(
+                "ARG-310", "Amlou aux amandes 300 g", kg("89.00"), 30, mogador, kg("0.4")
+            ),
+        ),
+        (
+            poterie,
+            ProduitEnStock("POT-12", "Tajine de Safi émaillé", kg("220.00"), 8, fakhar, kg("2.5")),
+        ),
+        (
+            poterie,
+            ProduitEnStock(
+                "POT-20", "Service à thé en céramique", kg("340.00"), 4, fakhar, kg("1.8")
+            ),
+        ),
+        (
+            tapis,
+            ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", kg("1200.00"), 3, zarbia, kg("5")),
+        ),
+        (
+            tapis,
+            ProduitSurMesure(
+                "TAP-90", "Tapis Azilal sur mesure", kg("2400.00"), 21, kg("6"), zarbia
+            ),
+        ),
+        (
+            maroquinerie,
+            ProduitEnStock("CUI-07", "Babouches en cuir de Fès", kg("180.00"), 15, jeld, kg("0.6")),
+        ),
+        (
+            maroquinerie,
+            ProduitEnStock(
+                "CUI-15", "Sac en cuir tanné à la main", kg("650.00"), 5, jeld, kg("0.9")
+            ),
+        ),
+        (
+            ateliers,
+            ProduitNumerique(
+                "ATL-01", "Atelier en ligne : initiation au tissage", kg("150.00"), zarbia
+            ),
+        ),
+        (
+            ateliers,
+            ProduitNumerique("ATL-02", "Guide des recettes à l'argan", kg("49.00"), mogador),
+        ),
+    ]
     catalogue = Catalogue()
     for categorie, produit in produits:
         categorie.ajouter_produit(produit)
