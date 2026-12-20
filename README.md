@@ -46,7 +46,7 @@ IA.md          journal d'utilisation de l'IA
 - [X] TP2 · Modèle objet
 - [X] TP3 · Héritage et interfaces
 - [X] TP4 · Structures linéaires
-- [ ] TP5 · Arbres et complexité
+- [X] TP5 · Arbres et complexité
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
