@@ -93,3 +93,35 @@ def test_la_moyenne_est_arrondie_au_dixieme(youssef, huile):
         service.publier(client, huile, note, "", commandes)
 
     assert service.note_moyenne(huile) == Decimal("4.3")
+
+def test_un_client_ne_peut_pas_signaler_deux_fois(youssef, huile):
+    service = ServiceAvis()
+    commandes = [commande_livree(youssef, huile)]
+    avis = service.publier(youssef, huile, 5, "Très bien", commandes)
+
+    client = Client("Fatima", "fatima@example.ma", "Casablanca")
+
+    service.signaler(avis, client)
+    service.signaler(avis, client)
+
+    assert avis.est_visible
+
+
+def test_un_commentaire_de_plus_de_500_caracteres_est_refuse(
+    youssef, huile
+):
+    commandes = [commande_livree(youssef, huile)]
+
+    with pytest.raises(AvisRefuseError):
+        ServiceAvis().publier(
+            youssef, huile, 5, "A" * 501, commandes
+        )
+
+
+def test_une_note_booleenne_est_refusee(youssef, huile):
+    commandes = [commande_livree(youssef, huile)]
+
+    with pytest.raises(AvisRefuseError):
+        ServiceAvis().publier(
+            youssef, huile, True, "Avis", commandes
+        )
