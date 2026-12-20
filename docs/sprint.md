@@ -9,29 +9,32 @@ Développer la fonctionnalité US-31 Avis clients afin de permettre aux clients 
 
 | US | Titre | Points | Développeur | Relecteur binôme | Relecteur croisé | Branche | PR | État |
 |---|---|---:|---|---|---|---|---|---|
-| US-31 | Avis clients | 3 | Youssef Adnane | À organiser | À organiser avec un autre binôme | feature/tp7-us31-avis-clients | À créer | Développée, 7 tests réussis |
+| US-31 | Avis clients | 3 | Youssef Adnane | Non applicable (travail individuel autorisé) | Non applicable (travail individuel autorisé) | feature/tp7-us31-avis-clients | PR #8 (fusionnée) | Développée et fusionnée |
 
 ## Definition of Done
 
-- [x] Tests d'acceptation US-31 réussis (7 tests).
-- [ ] Ruff check et formatage validés.
-- [ ] CI verte.
-- [ ] Quality Gate réussie.
-- [ ] Revue humaine approuvée par deux relecteurs.
+- [x] Tests d'acceptation US-31 réussis.
+- [x] Ruff check et formatage validés.
+- [x] CI verte.
+- [x] Quality Gate réussie.
+- [ ] Revue humaine par deux relecteurs (adaptation au travail individuel autorisée par l'enseignant).
 - [ ] IA.md mis à jour.
+
+## Daily
 
 ## Daily
 
 | Membre | Hier / depuis le début | Aujourd'hui / d'ici la fin | Blocage |
 |---|---|---|---|
-| Youssef Adnane | Création de la branche et développement de US-31 | Vérification qualité et préparation de la pull request | Travail individuel ; relecteurs à organiser |
+| Youssef Adnane | Préparation du dépôt, protection de main et développement de US-31 | Tests, correction Ruff, PR #8 et résolution simulée d'un conflit Git | Travail individuel  |
 
 ## Rétrospective
 
-À compléter à l'étape 8.
+## Rétrospective
 
 | Commencer | Arrêter | Continuer |
 |---|---|---|
-| Organiser des revues régulières | Développer sans revue externe | Écrire les tests avant le code |
+| Organiser les revues dès le début du sprint | Fusionner sans vérifier les contrôles qualité | Écrire et exécuter les tests régulièrement |
+| Documenter les décisions techniques | Laisser les tâches de documentation à la dernière minute | Utiliser les branches et les pull requests |
 
-Indicateur DORA du sprint : nombre de fusions sur `main` pendant la séance = à compléter.
+Indicateur DORA du sprint : nombre de fusions réelles sur `main` pendant la séance = 2 (PR #7 et PR #8).
