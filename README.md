@@ -198,14 +198,14 @@ IA.md
 
 ## Avancement du projet
 
-- [x] TP1 – Environnement et Git
-- [x] TP2 – Modèle objet
-- [x] TP3 – Héritage et interfaces
-- [x] TP4 – Structures linéaires
-- [x] TP5 – Arbres et complexité
-- [x] TP6 – Tests et qualité
-- [x] TP7 – Travail collaboratif
-- [x] TP8 – API web et volet IA
+- [x] TP1 · Environnement et Git
+- [x] TP2 · Modèle objet
+- [x] TP3 · Héritage et interfaces
+- [x] TP4 · Structures linéaires
+- [x] TP5 · Arbres et complexité
+- [x] TP6 · Tests et qualité
+- [x] TP7 · Travail collaboratif
+- [x] TP8 · API web et volet IA
 
 ## SonarQube Cloud – Quality Dashboard
 
