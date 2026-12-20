@@ -5,7 +5,7 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 
 ## Monôme
 
-| Nom | Compte GitHub | Rôle au TP1 |
+| Nom | Compte GitHub | Rôle au TP |
 |---|---|---|
 | Youssef ADNANE | https://github.com/Youssef20065 | pilote |
 
@@ -45,7 +45,7 @@ IA.md          journal d'utilisation de l'IA
 - [x] TP1 · Environnement et Git
 - [X] TP2 · Modèle objet
 - [X] TP3 · Héritage et interfaces
-- [ ] TP4 · Structures linéaires
+- [X] TP4 · Structures linéaires
 - [ ] TP5 · Arbres et complexité
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
