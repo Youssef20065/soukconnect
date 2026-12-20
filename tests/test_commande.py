@@ -32,8 +32,11 @@ def test_le_numero_suit_le_format_sc():
     assert re.fullmatch(r"SC-\d{4,}", commande_de((huile(), 1)).numero)
 
 
-def test_deux_commandes_ont_des_numeros_differents():
-    assert commande_de((huile(), 1)).numero != commande_de((huile(), 1)).numero
+def test_deux_commandes_ont_des_numeros_differents(huile):
+    commande1 = commande_de((huile, 1))
+    commande2 = commande_de((huile, 1))
+
+    assert commande1.numero != commande2.numero
 
 
 def test_commander_reserve_le_stock_et_vide_le_panier():
